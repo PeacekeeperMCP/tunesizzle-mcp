@@ -8,16 +8,61 @@
 
 Official remote MCP server for TuneSizzle. Turn text prompts into AI-produced songs and complete music videos, search the public song catalog, read lyrics and style tags, manage your track library, check jobs, and retrieve release packages.
 
-> **Declarative Wrapper Repository:** This public repository contains the official client manifests, plugin definitions, skills, icon assets, and documentation for the hosted **TuneSizzle** remote MCP service (`io.github.PeacekeeperMCP/tunesizzle`) operated by **Peacekeeper Enterprises, LLC** ([peacekeeper.com](https://www.peacekeeper.com/) / GitHub org [`fmxexpress`](https://github.com/fmxexpress)). No API keys, OAuth secrets, or credentials are stored in this repository.
+> **Declarative Wrapper Repository:** This public repository contains the official client manifests, plugin definitions, skills, icon assets, and documentation for the hosted **TuneSizzle** remote MCP service (`io.github.PeacekeeperMCP/tunesizzle`) operated by **Peacekeeper Enterprises, LLC** ([peacekeeper.com](https://www.peacekeeper.com/) / GitHub [`fmxexpress`](https://github.com/fmxexpress)). No API keys, OAuth secrets, or credentials are stored in this repository.
 
 - **Remote MCP Endpoint:** `https://tunesizzle.com/mcp` (Streamable HTTP + OAuth 2.1)
 - **Website:** https://tunesizzle.com
 - **Connection & Setup Docs:** https://tunesizzle.com/connect
 - **Official MCP Registry ID:** `io.github.PeacekeeperMCP/tunesizzle`
+- **Account & Pricing:** Browsing public tracks and your library is free; generating songs or music videos consumes TuneSizzle generation credits per your account plan.
 
 ---
 
 ## Installation
+
+### VS Code (`.vscode/mcp.json`)
+```json
+{
+  "servers": {
+    "tunesizzle": {
+      "type": "http",
+      "url": "https://tunesizzle.com/mcp"
+    }
+  }
+}
+```
+
+### Cursor / GitHub Copilot CLI / Generic MCP Client (`.mcp.json` / `~/.copilot/mcp-config.json`)
+```json
+{
+  "mcpServers": {
+    "tunesizzle": {
+      "type": "http",
+      "url": "https://tunesizzle.com/mcp"
+    }
+  }
+}
+```
+
+### Google Antigravity (`agy` CLI / IDE)
+Add as a remote Streamable HTTP MCP server:
+```bash
+agy mcp add --type http tunesizzle https://tunesizzle.com/mcp
+```
+Then run `/mcp` inside `agy` and select **Authenticate** to complete OAuth 2.1, or install this repository directly as a plugin:
+```bash
+agy plugin install https://github.com/PeacekeeperMCP/tunesizzle-mcp
+```
+Global/workspace config (`~/.gemini/config/mcp_config.json` or `.agents/mcp_config.json`, also shipped in [`mcp_config.json`](./mcp_config.json)):
+```json
+{
+  "mcpServers": {
+    "tunesizzle": {
+      "serverUrl": "https://tunesizzle.com/mcp"
+    }
+  }
+}
+```
 
 ### Claude Code
 ```bash
@@ -40,20 +85,31 @@ Or install the plugin directly from [`awesome-codex-plugins`](https://github.com
 gemini extensions install https://github.com/PeacekeeperMCP/tunesizzle-mcp
 ```
 
+### Kimi Code CLI (`kimi`)
+```bash
+kimi mcp add --transport http --auth oauth tunesizzle https://tunesizzle.com/mcp
+kimi mcp auth tunesizzle
+```
+Or install directly as a Kimi plugin inside the TUI (configured via [`.kimi-plugin/plugin.json`](./.kimi-plugin/plugin.json)):
+```text
+/plugins install https://github.com/PeacekeeperMCP/tunesizzle-mcp
+/reload
+```
+
+### DeepSeek Harness (`dsh`)
+This repository includes [`.dsh/mcp.json`](./.dsh/mcp.json) in workspace MCP format, or you can configure the remote Streamable HTTP endpoint in **Settings -> MCP** (`Authenticate` for OAuth 2.1 DCR + PKCE) or in `cordis.patch.yml`:
+```yaml
+- insert:
+    - id: mcp-tunesizzle
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: tunesizzle
+        transport: streamable-http
+        url: https://tunesizzle.com/mcp
+```
+
 ### Kiro IDE / CLI
 Import this repository URL directly in Kiro (**Powers -> Add Custom Power -> Import from GitHub**) or install via the Kiro Powers Registry once listed.
-
-### Cursor / VS Code / Generic MCP Client (`mcp.json` / `.mcp.json`)
-```json
-{
-  "mcpServers": {
-    "tunesizzle": {
-      "type": "http",
-      "url": "https://tunesizzle.com/mcp"
-    }
-  }
-}
-```
 
 ### Windsurf / Devin Desktop (`mcp_config.json`)
 ```json
