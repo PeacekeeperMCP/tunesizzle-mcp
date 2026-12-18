@@ -7,7 +7,8 @@
   "websiteUrl": "https://tunesizzle.com/connect",
   "repository": {
     "url": "https://github.com/PeacekeeperMCP/tunesizzle-mcp",
-    "source": "github"
+    "source": "github",
+    "id": "1502036699"
   },
   "icons": [
     {
