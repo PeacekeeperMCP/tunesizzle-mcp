@@ -1,0 +1,60 @@
+{
+  "identifier": "tunesizzle",
+  "name": "TuneSizzle",
+  "version": "1.0.0",
+  "description": "Official remote MCP server for TuneSizzle. Turn text prompts into AI-produced songs and complete music videos, search the public song catalog, read lyrics and style tags, manage your track library, check jobs, and retrieve release packages.",
+  "author": "PeacekeeperMCP",
+  "authorUrl": "https://github.com/PeacekeeperMCP",
+  "homepage": "https://tunesizzle.com",
+  "icon": "https://raw.githubusercontent.com/PeacekeeperMCP/tunesizzle-mcp/main/assets/icon.png",
+  "category": "media-generate",
+  "tags": [
+    "tunesizzle",
+    "ai-music",
+    "remote-mcp",
+    "oauth"
+  ],
+  "cloudEndpoint": "https://tunesizzle.com/mcp",
+  "tools": [
+    {
+      "name": "search_public_songs",
+      "description": "Search the published TuneSizzle song catalog with IDs and style tags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_song",
+      "description": "Retrieve full lyrics, prompt, style tags, and metadata for a song ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_my_songs",
+      "description": "Browse tracks and release packages in your authenticated TuneSizzle library.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "generate_song",
+      "description": "Create an AI-produced song from a text prompt and style tags (uses generation credits).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "generate_music_video",
+      "description": "Produce a complete music video for a song (uses generation credits).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

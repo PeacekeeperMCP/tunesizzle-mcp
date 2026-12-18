@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.PeacekeeperMCP/tunesizzle",
+  "title": "TuneSizzle",
+  "description": "Generate AI songs and music videos, browse your music library, and publish tracks.",
+  "version": "1.0.0",
+  "websiteUrl": "https://tunesizzle.com/connect",
+  "repository": {
+    "url": "https://github.com/PeacekeeperMCP/tunesizzle-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/PeacekeeperMCP/tunesizzle-mcp/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/PeacekeeperMCP/tunesizzle-mcp/main/assets/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tunesizzle.com/mcp"
+    }
+  ]
+}

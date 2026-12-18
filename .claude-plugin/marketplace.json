@@ -1,0 +1,24 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "tunesizzle-marketplace",
+  "description": "Official TuneSizzle Claude Code plugin.",
+  "owner": {
+    "name": "Peacekeeper Enterprises, LLC",
+    "email": "mcp@peacekeeper.com",
+    "url": "https://www.peacekeeper.com/"
+  },
+  "plugins": [
+    {
+      "name": "tunesizzle",
+      "source": "./",
+      "description": "Generate AI songs and music videos, browse your music library, and publish tracks.",
+      "category": "productivity",
+      "tags": [
+        "tunesizzle",
+        "music",
+        "video",
+        "remote-mcp"
+      ]
+    }
+  ]
+}
