@@ -3,7 +3,7 @@
   "name": "io.github.PeacekeeperMCP/tunesizzle",
   "title": "TuneSizzle",
   "description": "Generate AI songs and music videos, browse your music library, and publish tracks.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://tunesizzle.com/connect",
   "repository": {
     "url": "https://github.com/PeacekeeperMCP/tunesizzle-mcp",
