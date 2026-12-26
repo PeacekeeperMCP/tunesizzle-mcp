@@ -1,0 +1,55 @@
+{
+  "name": "@peacekeepermcp/tunesizzle",
+  "version": "1.0.1",
+  "description": "Official remote MCP server plugin for TuneSizzle. Search the public song catalog, inspect lyrics and release packages, and generate AI songs and music videos.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Peacekeeper Enterprises, LLC",
+    "email": "mcp@peacekeeper.com",
+    "url": "https://www.peacekeeper.com/"
+  },
+  "homepage": "https://tunesizzle.com/connect",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PeacekeeperMCP/tunesizzle-mcp.git",
+    "directory": "openclaw"
+  },
+  "bugs": {
+    "url": "https://github.com/PeacekeeperMCP/tunesizzle-mcp/issues"
+  },
+  "keywords": [
+    "tunesizzle",
+    "mcp",
+    "oauth",
+    "ai-music",
+    "song-generation",
+    "music-video"
+  ],
+  "files": [
+    "index.js",
+    "openclaw.plugin.json",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ],
+    "hostTargets": [
+      "openclaw"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.1",
+      "minGatewayVersion": "2026.12.1"
+    },
+    "build": {
+      "openclawVersion": "2026.12.1"
+    },
+    "install": {
+      "clawhubSpec": "@peacekeepermcp/tunesizzle",
+      "minHostVersion": ">=2026.12.1"
+    }
+  }
+}
