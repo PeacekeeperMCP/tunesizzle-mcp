@@ -1,0 +1,9 @@
+- insert:
+    - id: mcp-server-tunesizzle
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: tunesizzle
+        transport: streamable-http
+        url: https://tunesizzle.com/mcp
+        oauth:
+          credentialKey: mcp-client/tunesizzle
