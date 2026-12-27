@@ -1,5 +1,7 @@
 # TuneSizzle MCP
 
+<meta name="mcpmails-verify" content="tunesizzle">
+
 <div align="center">
 <img src="./assets/icon.svg"> 
 </div>
