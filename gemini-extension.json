@@ -1,6 +1,6 @@
 {
   "name": "tunesizzle",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Generate AI songs and music videos, browse your music library, and publish tracks.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

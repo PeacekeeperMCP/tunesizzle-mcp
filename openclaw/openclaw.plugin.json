@@ -2,16 +2,19 @@
   "id": "tunesizzle",
   "name": "TuneSizzle",
   "description": "Search public songs, read lyrics and style tags, browse your library, check generation jobs, and produce AI songs and music videos via OAuth MCP.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "categories": [
     "media"
   ],
-  "homepage": "https://tunesizzle.com",
+  "homepage": "https://tunesizzle.com/connect",
   "privacyPolicyUrl": "https://tunesizzle.com/privacy",
   "termsOfServiceUrl": "https://tunesizzle.com/terms",
   "recommendedPrompts": [
-    "Search public TuneSizzle songs and show style tags for the top results.",
-    "List the songs in my TuneSizzle library."
+    "Search public songs and show style tags for the top results.",
+    "List the songs in my library."
+  ],
+  "skills": [
+    "./skills"
   ],
   "activation": {
     "onStartup": false

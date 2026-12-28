@@ -1,8 +1,10 @@
 {
   "name": "@peacekeepermcp/tunesizzle",
-  "version": "1.0.1",
-  "description": "Official remote MCP server plugin for TuneSizzle. Search the public song catalog, inspect lyrics and release packages, and generate AI songs and music videos.",
+  "version": "1.0.2",
+  "description": "Official remote MCP server plugin for TuneSizzle. Search public songs, inspect lyrics and style tags, manage your library and visibility, check generation jobs, retrieve release packages, and generate AI songs and music videos.",
   "type": "module",
+  "main": "./index.js",
+  "exports": "./index.js",
   "license": "MIT",
   "author": {
     "name": "Peacekeeper Enterprises, LLC",
@@ -29,6 +31,7 @@
   "files": [
     "index.js",
     "openclaw.plugin.json",
+    "skills",
     "assets",
     "README.md",
     "LICENSE"

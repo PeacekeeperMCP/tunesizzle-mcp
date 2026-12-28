@@ -1,7 +1,7 @@
 {
   "name": "tunesizzle",
   "displayName": "TuneSizzle",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Official remote MCP server for TuneSizzle. Turn text prompts into AI-produced songs and complete music videos, search the public song catalog, read lyrics and style tags, manage your track library, check jobs, and retrieve release packages.",
   "author": {
     "name": "Peacekeeper Enterprises, LLC",
@@ -19,12 +19,13 @@
   ],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://tunesizzle.com/connect",
-  "supportUrl": "https://www.peacekeeper.com/",
+  "supportUrl": "https://tunesizzle.com/connect",
   "privacyPolicyUrl": "https://tunesizzle.com/privacy",
   "termsOfServiceUrl": "https://tunesizzle.com/terms",
   "network": {
     "hosts": [
-      "tunesizzle.com"
+      "tunesizzle.com",
+      "pdqbudpbnumcpctwzuqe.supabase.co"
     ]
   },
   "skills": "./skills/",

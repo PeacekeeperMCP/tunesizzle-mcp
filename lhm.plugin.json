@@ -1,11 +1,11 @@
 {
   "identifier": "tunesizzle",
   "name": "TuneSizzle",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Official remote MCP server for TuneSizzle. Turn text prompts into AI-produced songs and complete music videos, search the public song catalog, read lyrics and style tags, manage your track library, check jobs, and retrieve release packages.",
-  "author": "PeacekeeperMCP",
-  "authorUrl": "https://github.com/PeacekeeperMCP",
-  "homepage": "https://tunesizzle.com",
+  "author": "Peacekeeper Enterprises, LLC",
+  "authorUrl": "https://www.peacekeeper.com/",
+  "homepage": "https://tunesizzle.com/connect",
   "icon": "https://raw.githubusercontent.com/PeacekeeperMCP/tunesizzle-mcp/main/assets/icon.png",
   "category": "media-generate",
   "tags": [
@@ -18,42 +18,246 @@
   "tools": [
     {
       "name": "search_public_songs",
-      "description": "Search the published TuneSizzle song catalog with IDs and style tags.",
+      "description": "Search the public TuneSizzle feed of published songs by title or style. (Read-only)",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "query": {
+            "description": "Text to match in the song title.",
+            "type": "string",
+            "minLength": 1
+          },
+          "limit": {
+            "default": 20,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
       }
     },
     {
       "name": "get_song",
-      "description": "Retrieve full lyrics, prompt, style tags, and metadata for a song ID.",
+      "description": "Get one TuneSizzle song, including its prompt, lyrics, and style tags. Works for the user's own songs and published songs. (Read-only)",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "song_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The song's id."
+          }
+        },
+        "required": [
+          "song_id"
+        ]
       }
     },
     {
       "name": "list_my_songs",
-      "description": "Browse tracks and release packages in your authenticated TuneSizzle library.",
+      "description": "List the signed-in user's TuneSizzle songs, newest first. (Read-only)",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "limit": {
+            "default": 20,
+            "description": "How many songs to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "visibility": {
+            "default": "any",
+            "description": "Filter by whether the song is published.",
+            "type": "string",
+            "enum": [
+              "any",
+              "public",
+              "private"
+            ]
+          }
+        }
       }
     },
     {
       "name": "generate_song",
-      "description": "Create an AI-produced song from a text prompt and style tags (uses generation credits).",
+      "description": "Turn a text prompt into two AI-produced song versions (title, lyrics, cover art, audio) for the signed-in user. Charges credits from their balance. Returns job IDs to check with check_generation. (Requires confirmation)",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 1200,
+            "description": "Describe the song: vibe, genre, story, mood."
+          },
+          "instrumental": {
+            "default": false,
+            "description": "True for a track without vocals.",
+            "type": "boolean"
+          },
+          "quality": {
+            "default": "standard",
+            "description": "premium uses the higher-end music model and needs an active subscription.",
+            "type": "string",
+            "enum": [
+              "standard",
+              "premium"
+            ]
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "check_generation",
+      "description": "Check one generation job created by generate_song. Each call also advances the job one step. (readOnlyHint: false; requires confirmation)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "A job id returned by generate_song."
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      }
+    },
+    {
+      "name": "set_song_visibility",
+      "description": "Publish one of the signed-in user's songs to the public feed, or make it private again. (readOnlyHint: false; requires confirmation)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "song_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "description": "public publishes the song, private hides it."
+          }
+        },
+        "required": [
+          "song_id",
+          "visibility"
+        ]
       }
     },
     {
       "name": "generate_music_video",
-      "description": "Produce a complete music video for a song (uses generation credits).",
+      "description": "Create a complete music video for one of the signed-in user's songs. Plans scenes, renders every block, and builds the final video. Charges credits up front. (Requires confirmation)",
       "inputSchema": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "song_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The song id."
+          },
+          "aspect_ratio": {
+            "default": "16:9",
+            "description": "16:9 for YouTube, 9:16 for TikTok/Reels/Shorts.",
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16"
+            ]
+          },
+          "block_seconds": {
+            "default": 8,
+            "description": "Length of each scene block.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 3
+              },
+              {
+                "type": "number",
+                "const": 5
+              },
+              {
+                "type": "number",
+                "const": 8
+              },
+              {
+                "type": "number",
+                "const": 12
+              },
+              {
+                "type": "number",
+                "const": 20
+              }
+            ]
+          },
+          "name": {
+            "description": "Optional name for this video version.",
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "song_id"
+        ]
+      }
+    },
+    {
+      "name": "check_music_video",
+      "description": "Check a music video started by generate_music_video, including block progress, build status, and download link when complete. Each call also nudges rendering forward. (readOnlyHint: false; requires confirmation)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The video_id returned by generate_music_video."
+          }
+        },
+        "required": [
+          "video_id"
+        ]
+      }
+    },
+    {
+      "name": "get_release_package",
+      "description": "Get a Pro song release package. First call without authorization quotes credits for missing cover/thumbnail images; after explicit user approval, a second call generates missing artwork and spends credits. (readOnlyHint: false; requires confirmation)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "song_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The song id."
+          },
+          "quote_key": {
+            "description": "Quote key returned by the first call.",
+            "type": "string"
+          },
+          "max_credits": {
+            "description": "Maximum artwork credits explicitly approved by the user.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "song_id"
+        ]
       }
     }
   ]
