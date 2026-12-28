@@ -18,7 +18,7 @@ Official remote MCP server for TuneSizzle. Turn text prompts into AI-produced so
 - **Website:** https://tunesizzle.com
 - **Connection & Setup Docs:** https://tunesizzle.com/connect
 - **Official MCP Registry ID:** `io.github.PeacekeeperMCP/tunesizzle`
-- **Account & Pricing:** Browsing public tracks and your library is free; generating songs or music videos consumes TuneSizzle generation credits per your account plan.
+- **Account & Pricing:** Browsing public tracks and your library is free; generating songs, music videos, or release-package artwork consumes TuneSizzle generation credits per your account plan.
 
 ---
 
